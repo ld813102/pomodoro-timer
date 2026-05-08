@@ -1,0 +1,254 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: transparent;
+  overflow: hidden;
+  -webkit-app-region: drag;
+}
+
+.app-container {
+  width: 320px;
+  height: 560px;
+  background: linear-gradient(135deg, #E8F4FD 0%, #D4EDFC 50%, #B8E0F7 100%);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  transition: background 0.5s ease;
+}
+
+.app-container.short-break {
+  background: linear-gradient(135deg, #E8F8F5 0%, #D1F2EB 50%, #A9DFBF 100%);
+}
+
+.app-container.long-break {
+  background: linear-gradient(135deg, #F5EEF8 0%, #E8DAEF 50%, #D7BDE2 100%);
+}
+
+.app-container.running .mode-label {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* 窗口控制按钮 */
+.window-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+  -webkit-app-region: no-drag;
+}
+
+.window-controls .control-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(52, 152, 219, 0.15);
+  color: #3498DB;
+  font-size: 14px;
+  line-height: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.window-controls .control-btn:hover {
+  background: rgba(52, 152, 219, 0.3);
+}
+
+.window-controls .control-btn.close:hover {
+  background: #E74C3C;
+  color: #fff;
+}
+
+/* 标题区域 */
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-top: 8px;
+}
+
+.header h1 {
+  color: #2C3E50;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.pomodoro-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #3498DB;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.tomato-icon {
+  font-size: 22px;
+}
+
+/* 模式选择标签 */
+.mode-tabs {
+  display: flex;
+  background: rgba(52, 152, 219, 0.1);
+  border-radius: 25px;
+  padding: 4px;
+  margin-bottom: 30px;
+  gap: 4px;
+}
+
+.mode-tab {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  color: #3498DB;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  -webkit-app-region: no-drag;
+}
+
+.mode-tab.active {
+  background: #3498DB;
+  color: #fff;
+}
+
+.mode-tab:hover:not(.active) {
+  background: rgba(52, 152, 219, 0.2);
+}
+
+/* 计时器容器 */
+.timer-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin-bottom: 30px;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(52, 152, 219, 0.15);
+  stroke-width: 8;
+}
+
+.progress-ring-progress {
+  fill: none;
+  stroke: #3498DB;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 565.48;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.timer-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #2C3E50;
+}
+
+#timerText {
+  font-family: 'SF Pro Display', 'Roboto Mono', 'Menlo', monospace;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  display: block;
+  color: #2C3E50;
+}
+
+.mode-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #7F8C8D;
+  display: block;
+  margin-top: 4px;
+}
+
+/* 控制按钮 */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  -webkit-app-region: no-drag;
+}
+
+.control-btn-primary {
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 50%;
+  background: #3498DB;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.35);
+}
+
+.control-btn-primary:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.45);
+}
+
+.control-btn-primary:active {
+  transform: scale(0.95);
+}
+
+.control-btn-secondary {
+  width: 44px;
+  height: 44px;
+  border: 2px solid rgba(52, 152, 219, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: #3498DB;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.control-btn-secondary:hover {
+  background: rgba(52, 152, 219, 0.1);
+  border-color: #3498DB;
+  transform: scale(1.08);
+}
+
+.control-btn-secondary:active {
+  transform: scale(0.95);
+}
+
+.hidden {
+  display: none !important;
+}
